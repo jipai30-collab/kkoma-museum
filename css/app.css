@@ -983,6 +983,8 @@ textarea { resize: vertical; display: block; }
 /* 오른쪽 위 초록 색종이: 작품 올리기 단추 모서리 뒤로 확실히 걸치기 */
 .paper.p3 { top: 2vmin; right: -4vmin; }
 @media (min-width: 761px) and (orientation: landscape) {
+  /* 화면 높이가 아니라 왼쪽 내용(그림~전시 정보) 높이에 맞춰 단추를 위아래로 늘림 */
+  .start { align-content: safe center; }
   .start-head { align-self: center; }
   /* 단추 묶음을 왼쪽(그림+제목+전시 정보)과 같은 높이로 늘림 */
   .doors { align-self: stretch; display: flex; flex-direction: column; gap: 32px; }
