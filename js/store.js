@@ -136,6 +136,15 @@
     if (!db) {
       S.live = false;
       loadLocal();
+      // 버셀 등 Claude 밖에서 처음 열면 예시 전시를 한 번 저절로 채운다 (기기마다 한 번)
+      var SEEDED = 'kkoma-demo-seeded-v2';
+      var seeded = false;
+      try { seeded = localStorage.getItem(SEEDED) === '1'; } catch (e) { seeded = false; }
+      var empty = !Object.keys(S.children).length && !Object.keys(S.works).length;
+      if (!KK.inClaude && !seeded && empty && KK.DEMO) {
+        A.seedDemo();
+        try { localStorage.setItem(SEEDED, '1'); } catch (e) { /* 다음에 또 채운다 */ }
+      }
       S.phase = 'ready';
       KK.emit();
       return;

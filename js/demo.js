@@ -178,7 +178,7 @@
       exhibit: {
         title: '내가 좋아하는 계절', interest: '', team: '해바라기반 꼬마 큐레이터들',
         greeting: '우리 미술관에 온 걸 환영해요! 천천히 보고 궁금한 건 물어봐 주세요.',
-        style: 'modern', light: 'bright', order: ['demo7', 'demo8', 'demo9', 'demo1', 'demo3', 'demo2', 'demo4'], ideas: null, pin: '', demo: true
+        style: 'modern', light: 'warm', order: ['demo7', 'demo8', 'demo9', 'demo1', 'demo3', 'demo2', 'demo4'], ideas: null, pin: '', demo: true
       },
       children: children,
       works: works,
