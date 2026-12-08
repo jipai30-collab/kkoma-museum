@@ -986,12 +986,10 @@ textarea { resize: vertical; display: block; }
   /* 화면 높이가 아니라 왼쪽 내용(그림~전시 정보) 높이에 맞춰 단추를 위아래로 늘림 */
   .start { align-content: safe center; }
   .start-head { align-self: center; }
-  /* 단추 묶음을 왼쪽(그림+제목+전시 정보)과 같은 높이로 늘림 */
-  .doors { align-self: stretch; display: flex; flex-direction: column; gap: 32px; }
-  /* 1, 2번 단추는 붙여서 위에, 선생님 단추는 맨 아래에 */
-  .door.to-artist, .door.to-show { flex: 1 1 0; min-height: 128px; max-height: 176px; }
-  .door.to-show { margin-bottom: 48px; }
-  .door.to-teacher { flex: none; margin-top: auto; }
+  /* 단추 묶음은 늘리지 않고 모아서, 왼쪽 내용의 가운데에 */
+  .doors { align-self: center; display: flex; flex-direction: column; gap: 24px; }
+  .door.to-artist, .door.to-show { flex: none; min-height: 140px; }
+  .door.to-teacher { flex: none; margin-top: 36px; }
 }
 
 /* ---------- 누가 왔나요: 아이 얼굴 그림 (네모 칸 없이 연한 물감 위에) ---------- */
