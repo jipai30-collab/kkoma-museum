@@ -109,7 +109,13 @@
   };
   // 예시 그림은 저장소에 넣지 않고 이름만 적어 둔다. 보여 줄 때 여기서 꺼낸다.
   var made = {};
+  // 실제 작품 사진으로 바꾼 예시 (사진 크기도 함께)
+  var FILES = {
+    snowman: { src: 'img/demo-snowman.jpg', w: 640, h: 640 },
+    leaves: { src: 'img/demo-leaves.jpg', w: 452, h: 605 }
+  };
   function pic(key) {
+    if (FILES[key]) return FILES[key].src;
     if (!PICS[key]) return '';
     return made[key] || (made[key] = 'data:image/svg+xml;utf8,' + encodeURIComponent(PICS[key]));
   }
@@ -151,19 +157,23 @@
         { q: '비 오는 날에는 무엇을 했어?', a: '물웅덩이를 밟았어요.', done: true }], true, 4),
       demo5: work('demo5', '지우', 'rainbow', '', [
         { q: '여기 둥근 줄들은 뭐야?', a: '무지개예요.', done: true }], false, 5),
-      demo7: work('demo7', '이슬', 'snowman', '눈사람 친구', [
+      demo7: work('demo7', '이슬', 'leaves', '가을 낙엽', [
+        { q: '이 그림에는 무엇이 있어?', a: '낙엽이 좋아요.', done: true },
+        { q: '머리에 붙인 건 뭐야?', a: '내 머리카락도 꼭 낙엽처럼 알록달록했으면 좋겠어요.', done: true },
+        { q: '이 친구는 어떤 기분일까?', a: '', done: true }], true, 6),
+      demo8: work('demo8', '이솔', 'snowman', '눈사람 친구', [
         { q: '이 그림에는 누가 서 있어?', a: '눈사람이 있어요.', done: true },
         { q: '머리 위에 있는 까만 것은 뭐야?', a: '춥지 말라고 모자를 씌워 줬어요.', done: true },
-        { q: '눈사람이랑 무엇을 하고 싶어?', a: '같이 눈싸움하고 싶어요.', done: true }], true, 6),
-      demo8: work('demo8', '이솔', 'leaves', '가을 낙엽', [
-        { q: '여기 알록달록한 것들은 뭐야?', a: '나뭇잎이 떨어졌어요.', done: true },
-        { q: '나뭇잎은 어디로 가고 있어?', a: '바람을 타고 날아가요.', done: true },
-        { q: '낙엽을 밟으면 어떤 소리가 나?', a: '바스락바스락 소리가 나요.', done: true }], true, 7),
+        { q: '눈사람이랑 무엇을 하고 싶어?', a: '같이 눈싸움하고 싶어요.', done: true }], true, 7),
       demo9: work('demo9', '아영', 'night', '별이 뜬 밤', [
         { q: '하늘에 무엇이 떠 있어?', a: '달이랑 별이 떠 있어요.', done: true },
         { q: '노란 달은 무엇을 보고 있어?', a: '우리 집을 보고 있어요.', done: true },
         { q: '밤하늘을 보면 어떤 기분이야?', a: '잠이 솔솔 와요.', done: true }], true, 8)
     };
+    Object.keys(works).forEach(function (id) {
+      var f = FILES[works[id].demoPic];
+      if (f) { works[id].w = f.w; works[id].h = f.h; }
+    });
     return {
       exhibit: {
         title: '내가 좋아하는 계절', interest: '', team: '해바라기반 꼬마 큐레이터들',
@@ -174,7 +184,7 @@
       works: works,
       questions: {
         demoq1: { workId: 'demo2', text: '이 사과는 왜 파란색이야?', answer: '시원해 보이라고 파란색으로 칠했어.', at: now + 200 },
-        demoq2: { workId: 'demo7', text: '눈사람 이름은 뭐야?', answer: '', at: now + 201 }
+        demoq2: { workId: 'demo8', text: '눈사람 이름은 뭐야?', answer: '', at: now + 201 }
       },
       reacts: {
         demor1: { workId: 'demo2', kind: 'heart', at: now + 300 }, demor2: { workId: 'demo2', kind: 'heart', at: now + 301 },
@@ -186,7 +196,7 @@
     };
   }
 
-  var DEMO = { build: build, pic: pic };
+  var DEMO = { build: build, pic: pic, FILES: FILES };
   if (typeof module !== 'undefined' && module.exports) module.exports = DEMO;
   if (root && root.KK && !root.KK.failed) root.KK.DEMO = DEMO;
 })(typeof window !== 'undefined' ? window : null);
